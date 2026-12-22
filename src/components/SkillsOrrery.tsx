@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { museumAudio } from '../audio/museumAudio';
 import { SKILLS, type SkillItem } from '../data/projects';
 import { IconArrowLeft, IconArrowRight } from './Icons';
 
@@ -6,6 +7,7 @@ interface SkillsOrreryProps {
   active: boolean;
   visible: boolean;
   onOpenSkill: (idx: number) => void;
+  onActiveSkillChange?: (idx: number) => void;
 }
 
 const CALIBRATION_LEVELS: Record<SkillItem['id'], number> = {
@@ -96,10 +98,25 @@ function cubicPoint(
   return [x, y];
 }
 
-export function SkillsOrrery({ active, visible, onOpenSkill }: SkillsOrreryProps) {
+export function SkillsOrrery({
+  active,
+  visible,
+  onOpenSkill,
+  onActiveSkillChange,
+}: SkillsOrreryProps) {
   const [activeIdx, setActiveIdx] = useState(0);
   const activeIdxRef = useRef(0);
+  const mountedSkillRef = useRef(false);
   activeIdxRef.current = activeIdx;
+
+  useEffect(() => {
+    onActiveSkillChange?.(activeIdx);
+    if (!mountedSkillRef.current) {
+      mountedSkillRef.current = true;
+      return;
+    }
+    museumAudio.playOrreryTick();
+  }, [activeIdx, onActiveSkillChange]);
 
   const activeRef = useRef(active);
   activeRef.current = active;

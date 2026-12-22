@@ -1,9 +1,16 @@
 import { useEffect, useRef } from 'react';
 
+export interface LampTarget {
+  xNorm: number;
+  aimXNorm: number;
+  intensity: number;
+}
+
 interface AtmosphereCanvasProps {
   accentColor: string;
   inGallery: boolean;
   scrollProgressRef: React.MutableRefObject<number>;
+  lampTargetRef?: React.MutableRefObject<LampTarget>;
 }
 
 interface DustParticle {
@@ -29,12 +36,14 @@ export function AtmosphereCanvas({
   accentColor,
   inGallery,
   scrollProgressRef,
+  lampTargetRef,
 }: AtmosphereCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const accentRef = useRef<[number, number, number]>(hexToRgb(accentColor));
   const targetAccentRef = useRef<[number, number, number]>(hexToRgb(accentColor));
   const inGalleryRef = useRef(inGallery);
   inGalleryRef.current = inGallery;
+  const curLampRef = useRef<LampTarget>({ xNorm: 0, aimXNorm: 0, intensity: 1 });
 
   useEffect(() => {
     targetAccentRef.current = hexToRgb(accentColor);
@@ -124,18 +133,26 @@ export function AtmosphereCanvas({
       const warpPulse = Math.max(pulse1, pulse2, pulse3);
 
       const cx = vw * 0.5;
+      const lampTarget = lampTargetRef?.current ?? { xNorm: 0, aimXNorm: 0, intensity: 1 };
+      const lampDamp = 1 - Math.exp(-4.2 * (dt / 1000));
+      const curLamp = curLampRef.current;
+      curLamp.xNorm += (lampTarget.xNorm - curLamp.xNorm) * lampDamp;
+      curLamp.aimXNorm += (lampTarget.aimXNorm - curLamp.aimXNorm) * lampDamp;
+      curLamp.intensity += (lampTarget.intensity - curLamp.intensity) * lampDamp;
+      const dim = curLamp.intensity;
+
       const swayX = prefersReduced ? 0 : Math.sin(now * 0.00032) * 14;
       const pxShift = pointer.active ? ((pointer.x - cx) / vw) * 18 : 0;
-      const beamTipX = cx;
+      const beamTipX = cx + curLamp.xNorm * vw;
       const beamTipY = -10;
-      const beamEndX = cx + swayX - pxShift * 0.4;
+      const beamEndX = cx + curLamp.aimXNorm * vw + swayX - pxShift * 0.35;
       const beamReachY = vh * 0.88;
       const coneWidth = Math.min(520, vw * 0.38) * (1 + warpPulse * 0.24);
 
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
 
-      // 1. Feathered photorealistic 3D overhead tungsten spotlight cone (consistent across all 3 wings)
+      // 1. Feathered photorealistic 3D overhead tungsten spotlight cone (moves & dims per Hall)
       const outerHaze = ctx.createRadialGradient(
         beamTipX,
         18,
@@ -144,9 +161,15 @@ export function AtmosphereCanvas({
         vh * 0.42,
         coneWidth * 1.28
       );
-      outerHaze.addColorStop(0, `rgba(255, 236, 198, ${(0.28 + warpPulse * 0.14).toFixed(3)})`);
-      outerHaze.addColorStop(0.26, `rgba(244, 196, 126, ${(0.14 + warpPulse * 0.06).toFixed(3)})`);
-      outerHaze.addColorStop(0.58, 'rgba(182, 54, 46, 0.045)');
+      outerHaze.addColorStop(
+        0,
+        `rgba(255, 236, 198, ${((0.28 + warpPulse * 0.14) * dim).toFixed(3)})`
+      );
+      outerHaze.addColorStop(
+        0.26,
+        `rgba(244, 196, 126, ${((0.14 + warpPulse * 0.06) * dim).toFixed(3)})`
+      );
+      outerHaze.addColorStop(0.58, `rgba(182, 54, 46, ${(0.045 * dim).toFixed(3)})`);
       outerHaze.addColorStop(1, 'rgba(122, 21, 24, 0)');
 
       ctx.fillStyle = outerHaze;
@@ -155,9 +178,9 @@ export function AtmosphereCanvas({
       ctx.save();
       ctx.filter = 'blur(36px)';
       const keyGrad = ctx.createLinearGradient(beamTipX, beamTipY, beamEndX, beamReachY);
-      keyGrad.addColorStop(0, 'rgba(255, 244, 214, 0.34)');
-      keyGrad.addColorStop(0.35, 'rgba(246, 204, 134, 0.14)');
-      keyGrad.addColorStop(0.8, 'rgba(170, 50, 44, 0.03)');
+      keyGrad.addColorStop(0, `rgba(255, 244, 214, ${(0.34 * dim).toFixed(3)})`);
+      keyGrad.addColorStop(0.35, `rgba(246, 204, 134, ${(0.14 * dim).toFixed(3)})`);
+      keyGrad.addColorStop(0.8, `rgba(170, 50, 44, ${(0.03 * dim).toFixed(3)})`);
       keyGrad.addColorStop(1, 'rgba(122, 21, 24, 0)');
       ctx.fillStyle = keyGrad;
       ctx.beginPath();
@@ -170,15 +193,15 @@ export function AtmosphereCanvas({
       ctx.restore();
 
       const sourceGlow = ctx.createRadialGradient(beamTipX, 14, 2, beamTipX, 22, 130);
-      sourceGlow.addColorStop(0, 'rgba(255, 248, 228, 0.68)');
-      sourceGlow.addColorStop(0.35, 'rgba(255, 224, 162, 0.2)');
+      sourceGlow.addColorStop(0, `rgba(255, 248, 228, ${(0.68 * dim).toFixed(3)})`);
+      sourceGlow.addColorStop(0.35, `rgba(255, 224, 162, ${(0.2 * dim).toFixed(3)})`);
       sourceGlow.addColorStop(1, 'rgba(255, 224, 162, 0)');
       ctx.fillStyle = sourceGlow;
       ctx.beginPath();
       ctx.arc(beamTipX, 16, 130, 0, Math.PI * 2);
       ctx.fill();
 
-      const poolStrength = inGalleryRef.current ? 0.19 : 0.12;
+      const poolStrength = (inGalleryRef.current ? 0.19 : 0.12) * dim;
       const poolY = vh * 0.78;
       const poolR = coneWidth * 0.94;
       ctx.save();
@@ -187,9 +210,9 @@ export function AtmosphereCanvas({
       const poolGrad = ctx.createRadialGradient(0, 0, 8, 0, 0, poolR);
       poolGrad.addColorStop(
         0,
-        `rgba(${Math.round(cur[0])}, ${Math.round(cur[1])}, ${Math.round(cur[2])}, ${poolStrength})`
+        `rgba(${Math.round(cur[0])}, ${Math.round(cur[1])}, ${Math.round(cur[2])}, ${poolStrength.toFixed(3)})`
       );
-      poolGrad.addColorStop(0.45, 'rgba(233, 194, 122, 0.055)');
+      poolGrad.addColorStop(0.45, `rgba(233, 194, 122, ${(0.055 * dim).toFixed(3)})`);
       poolGrad.addColorStop(1, 'rgba(13, 2, 3, 0)');
       ctx.fillStyle = poolGrad;
       ctx.beginPath();

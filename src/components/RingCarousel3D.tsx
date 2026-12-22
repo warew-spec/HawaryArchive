@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { museumAudio } from '../audio/museumAudio';
 import { PROJECTS, RING_PLATES } from '../data/projects';
 import { IconArrowLeft, IconArrowRight } from './Icons';
 
@@ -49,6 +50,17 @@ export function RingCarousel3D({
 
   const [hoveredSlot, setHoveredSlot] = useState<number | null>(null);
   const [radius, setRadius] = useState(560);
+  const mountedProjectRef = useRef(false);
+
+  useEffect(() => {
+    if (!mountedProjectRef.current) {
+      mountedProjectRef.current = true;
+      return;
+    }
+    if (interactive) {
+      museumAudio.playRingStep();
+    }
+  }, [activeProjectIndex, interactive]);
 
   hoveredSlotRef.current = hoveredSlot;
 

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { museumAudio } from '../audio/museumAudio';
 import { PROJECTS } from '../data/projects';
 import { IconArrowRight } from './Icons';
 
@@ -31,8 +32,14 @@ export function FoldersArchive({ onOpenProject }: FoldersArchiveProps) {
                 role="option"
                 aria-selected={isSelected}
                 className={`drawer-item ${isSelected ? 'is-selected' : ''}`}
-                onMouseEnter={() => setSelectedIdx(idx)}
-                onFocus={() => setSelectedIdx(idx)}
+                onMouseEnter={() => {
+                  if (idx !== selectedIdx) museumAudio.playRingStep();
+                  setSelectedIdx(idx);
+                }}
+                onFocus={() => {
+                  if (idx !== selectedIdx) museumAudio.playRingStep();
+                  setSelectedIdx(idx);
+                }}
                 onClick={() => onOpenProject(idx)}
               >
                 <div className="drawer-body">

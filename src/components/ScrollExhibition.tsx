@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { FLOATING_CARDS, PROJECTS } from '../data/projects';
-import { AtmosphereCanvas } from './AtmosphereCanvas';
+import { AtmosphereCanvas, type LampTarget } from './AtmosphereCanvas';
 import { ContactSanctum } from './ContactSanctum';
 import { FoldersArchive } from './FoldersArchive';
 import { IconArrowDown } from './Icons';
@@ -50,9 +50,11 @@ export function ScrollExhibition({
   const hallRef = useRef<HTMLDivElement>(null);
   const contactStageRef = useRef<HTMLDivElement>(null);
   const folderStageRef = useRef<HTMLDivElement>(null);
+  const railFillRef = useRef<HTMLDivElement>(null);
 
   const progressRef = useRef(0);
   const galleryProgressRef = useRef(0);
+  const lampTargetRef = useRef<LampTarget>({ xNorm: 0, aimXNorm: 0, intensity: 1 });
   const viewModeRef = useRef(viewMode);
   viewModeRef.current = viewMode;
 
@@ -76,10 +78,41 @@ export function ScrollExhibition({
   }, [viewMode]);
 
   const [chapterIdx, setChapterIdx] = useState<0 | 1 | 2 | 3>(0);
+  const [activeSkillIdx, setActiveSkillIdx] = useState(0);
   const [landingVisible, setLandingVisible] = useState(true);
   const [skillsVisible, setSkillsVisible] = useState(false);
   const [hallVisible, setHallVisible] = useState(false);
   const [contactVisible, setContactVisible] = useState(false);
+
+  // Narrative Overhead Spotlight: same physical track lamp moves, aims, and dims per Hall
+  useEffect(() => {
+    let target: LampTarget = { xNorm: 0, aimXNorm: 0, intensity: 1 };
+    if (chapterIdx === 1) {
+      const ang = (activeSkillIdx / 6) * Math.PI * 2 - Math.PI / 2;
+      target = {
+        xNorm: -0.14 + Math.cos(ang) * 0.04,
+        aimXNorm: -0.18 + Math.cos(ang) * 0.08,
+        intensity: 0.96,
+      };
+    } else if (chapterIdx === 2) {
+      target =
+        viewMode === 'folders'
+          ? { xNorm: 0.14, aimXNorm: 0.18, intensity: 1.02 }
+          : { xNorm: 0, aimXNorm: 0, intensity: 1.08 };
+    } else if (chapterIdx === 3) {
+      target = { xNorm: 0, aimXNorm: 0, intensity: 0.58 };
+    }
+
+    lampTargetRef.current = target;
+    if (lampRigRef.current) {
+      lampRigRef.current.style.setProperty('--lamp-x', `${(target.xNorm * 100).toFixed(2)}vw`);
+      lampRigRef.current.style.setProperty(
+        '--lamp-rot',
+        `${((target.xNorm - target.aimXNorm) * 42).toFixed(2)}deg`
+      );
+      lampRigRef.current.style.setProperty('--lamp-dim', target.intensity.toFixed(2));
+    }
+  }, [chapterIdx, viewMode, activeSkillIdx]);
 
   const activeAccent = PROJECTS[activeProjectIndex]?.accent ?? '#E9C27A';
   const landingActive = chapterIdx === 0;
@@ -146,6 +179,10 @@ export function ScrollExhibition({
             setSkillsVisible(p >= 0.08 && p <= 0.61);
             setHallVisible(p >= 0.32 && p <= 0.99);
             setContactVisible(p >= 0.77);
+
+            if (railFillRef.current) {
+              railFillRef.current.style.transform = `scaleY(${p.toFixed(4)})`;
+            }
 
             syncFolderStage(p);
 
@@ -311,6 +348,7 @@ export function ScrollExhibition({
           accentColor={activeAccent}
           inGallery={inGallery}
           scrollProgressRef={progressRef}
+          lampTargetRef={lampTargetRef}
         />
 
         {/* Realistic 3D Studio Track Spotlight Fixture */}
@@ -559,6 +597,7 @@ export function ScrollExhibition({
             active={chapterIdx === 1}
             visible={skillsVisible}
             onOpenSkill={onOpenSkill}
+            onActiveSkillChange={setActiveSkillIdx}
           />
         </div>
 
@@ -605,21 +644,49 @@ export function ScrollExhibition({
           />
         </div>
 
-        {/* Right-Edge Interactive Storytelling Chapter Rail */}
+        {/* Right-Edge Interactive Storytelling Chapter Rail & Live Progress Guide */}
         <nav className="chapter-rail" aria-label="Exhibition chapters">
-          {['I', 'II', 'III', 'IV'].map((roman, idx) => (
-            <button
-              key={roman}
-              type="button"
-              className={`chapter-step ${chapterIdx === idx ? 'is-active' : ''}`}
-              aria-label={`Jump to ${CHAPTER_LABELS[idx]}`}
-              title={CHAPTER_LABELS[idx]}
-              onClick={() => onJumpChapter(idx as 0 | 1 | 2 | 3)}
-            >
-              <span className="chapter-roman">{roman}</span>
-              <span className="chapter-pip" />
-            </button>
-          ))}
+          <button
+            type="button"
+            className="chapter-arrow-btn"
+            aria-label="Previous Hall"
+            title="Previous Hall (PageUp)"
+            disabled={chapterIdx === 0}
+            onClick={() => onJumpChapter(Math.max(0, chapterIdx - 1) as 0 | 1 | 2 | 3)}
+          >
+            ↑
+          </button>
+
+          <div className="chapter-rail-steps">
+            <div className="chapter-rail-track" aria-hidden="true">
+              <div ref={railFillRef} className="chapter-rail-fill" />
+            </div>
+            {['I', 'II', 'III', 'IV'].map((roman, idx) => (
+              <button
+                key={roman}
+                type="button"
+                className={`chapter-step ${chapterIdx === idx ? 'is-active' : ''}`}
+                aria-label={`Jump to ${CHAPTER_LABELS[idx]}`}
+                title={CHAPTER_LABELS[idx]}
+                onClick={() => onJumpChapter(idx as 0 | 1 | 2 | 3)}
+              >
+                <span className="chapter-name">{CHAPTER_LABELS[idx]}</span>
+                <span className="chapter-roman">{roman}</span>
+                <span className="chapter-pip" />
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            className="chapter-arrow-btn"
+            aria-label="Next Hall"
+            title="Next Hall (PageDown)"
+            disabled={chapterIdx === 3}
+            onClick={() => onJumpChapter(Math.min(3, chapterIdx + 1) as 0 | 1 | 2 | 3)}
+          >
+            ↓
+          </button>
         </nav>
 
         {/* Bottom Scroll Cue */}
