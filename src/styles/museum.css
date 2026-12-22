@@ -3379,6 +3379,164 @@ a {
   }
 }
 
+/* ---------- Opening Velvet Curtain Sequence ---------- */
+.opening-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.opening-curtain.is-parting {
+  pointer-events: none;
+}
+
+.opening-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background: radial-gradient(
+    ellipse 85% 95% at 50% 50%,
+    #2b070a 0%,
+    var(--crimson-deep) 56%,
+    var(--crimson-floor) 100%
+  );
+  will-change: transform;
+  transition: transform 0.8s var(--ease-expo);
+}
+
+.opening-panel--top {
+  top: 0;
+  background-position: center bottom;
+}
+
+.opening-panel--bottom {
+  bottom: 0;
+  background-position: center top;
+}
+
+.opening-curtain.is-parting .opening-panel--top {
+  transform: translate3d(0, -100%, 0);
+}
+
+.opening-curtain.is-parting .opening-panel--bottom {
+  transform: translate3d(0, 100%, 0);
+}
+
+.opening-seam {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(520px, 78vw);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--gold) 28%,
+    #fff6e0 50%,
+    var(--gold) 72%,
+    transparent 100%
+  );
+  transform: translate(-50%, -50%) scaleX(0);
+  transform-origin: center center;
+  z-index: 2;
+  animation: seamExpand 0.9s var(--ease-expo) forwards;
+  transition: opacity 0.25s ease;
+}
+
+@keyframes seamExpand {
+  from {
+    transform: translate(-50%, -50%) scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scaleX(1);
+    opacity: 0.85;
+  }
+}
+
+.opening-curtain.is-parting .opening-seam {
+  opacity: 0;
+}
+
+.opening-center {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 32px;
+  text-align: center;
+  transition: opacity 0.32s ease, transform 0.55s var(--ease-expo);
+}
+
+.opening-curtain.is-parting .opening-center {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.opening-kicker {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  letter-spacing: var(--ls-label);
+  color: var(--gold);
+  opacity: 0;
+  animation: openingFadeUp 0.55s var(--ease-expo) 0.12s forwards;
+}
+
+.opening-title-mask {
+  overflow: hidden;
+  padding: 4px 0;
+}
+
+.opening-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 6.2vw, 68px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  color: var(--ivory);
+  transform: translate3d(0, 108%, 0);
+  animation: openingTitleRise 0.78s var(--ease-expo) 0.08s forwards;
+}
+
+.opening-counter {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  letter-spacing: var(--ls-meta);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  opacity: 0;
+  animation: openingFadeUp 0.5s var(--ease-expo) 0.18s forwards;
+}
+
+@keyframes openingTitleRise {
+  from {
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes openingFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .float-card-bob {
     animation: none !important;

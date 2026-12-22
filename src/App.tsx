@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { museumAudio } from './audio/museumAudio';
 import { ContactModal } from './components/ContactModal';
+import { OpeningCurtain } from './components/OpeningCurtain';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { ScrollExhibition } from './components/ScrollExhibition';
 import { SkillDetailModal } from './components/SkillDetailModal';
@@ -179,6 +180,7 @@ export default function App() {
 
   return (
     <main>
+      <OpeningCurtain />
       <TopNav
         hallLabel={hallLabel}
         viewMode={viewMode}
