@@ -178,6 +178,7 @@ a {
   inset: 0;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: radial-gradient(
     ellipse 78% 70% at 50% 42%,
@@ -2508,7 +2509,27 @@ a {
 /* ---------- Responsive Breakpoints ---------- */
 @media (max-width: 1100px) {
   .chapter-rail {
+    right: 10px;
+    gap: 6px;
+  }
+
+  .chapter-name,
+  .chapter-arrow-btn,
+  .chapter-roman {
     display: none;
+  }
+
+  .chapter-rail-steps {
+    gap: 16px;
+    padding: 8px 0;
+  }
+
+  .chapter-pip {
+    width: 8px;
+  }
+
+  .chapter-step.is-active .chapter-pip {
+    width: 16px;
   }
 }
 
@@ -2551,9 +2572,120 @@ a {
 }
 
 @media (max-width: 768px) {
-  .brand-hall,
-  .chapter-rail {
+  .top-nav {
+    padding: 14px 16px;
+  }
+
+  .brand-name {
+    font-size: 16px;
+  }
+
+  .top-nav-right {
+    gap: 6px;
+  }
+
+  .nav-pill {
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+
+  .view-toggle-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Hall I: Unobstructed portrait & crisp identity */
+  .floating-constellation-layer {
     display: none;
+  }
+
+  .artist-vitrine {
+    width: min(216px, 58vw);
+    transform: translateY(-18px);
+    padding: 10px 10px 9px;
+  }
+
+  .landing-hero-footer {
+    transform: translateY(-6px);
+    gap: 5px;
+    padding: 0 18px;
+  }
+
+  .landing-name {
+    font-size: clamp(24px, 7.5vw, 34px);
+  }
+
+  .landing-role {
+    font-size: 13.5px;
+  }
+
+  .landing-bio {
+    font-size: 13px;
+    max-width: 34ch;
+  }
+
+  .landing-cta-row {
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .cta-primary,
+  .cta-secondary {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 12.5px;
+  }
+
+  .scroll-cue-pill {
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    font-size: 10px;
+    padding: 0 14px;
+    white-space: nowrap;
+  }
+
+  /* Hall II: Compact astrolabe + readable dossier */
+  .orrery-layout {
+    padding: 72px 18px 20px;
+    gap: 16px;
+  }
+
+  .orrery-stage {
+    --orbit-r: 96px;
+    max-width: 244px;
+  }
+
+  .orrery-node {
+    width: 36px;
+    height: 36px;
+  }
+
+  .orrery-node-label {
+    font-size: 9.5px;
+    bottom: -18px;
+  }
+
+  .orrery-dossier {
+    padding-top: 14px;
+    gap: 10px;
+  }
+
+  /* Hall III: Properly scaled 3D Ring + touch-friendly dock */
+  .ring-scene {
+    perspective: 1100px;
+  }
+
+  .ring-rotor {
+    margin-top: -42px;
+  }
+
+  .ring-plate--laptop {
+    width: min(268px, 74vw);
+    height: min(204px, 56vw);
+  }
+
+  .ring-plate--spacer {
+    width: 70px;
+    height: 146px;
   }
 
   .ring-thumb-preview {
@@ -2561,25 +2693,85 @@ a {
   }
 
   .ring-bottom-left {
-    left: 20px;
-    bottom: 84px;
-    max-width: calc(100vw - 40px);
+    left: 16px;
+    right: 28px;
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    max-width: none;
+    min-height: auto;
   }
 
   .ring-project-title {
     white-space: normal;
-    font-size: clamp(26px, 7vw, 38px);
+    font-size: clamp(24px, 7vw, 34px);
+  }
+
+  .ring-project-sub {
+    font-size: 12.5px;
   }
 
   .ring-bottom-dock {
     right: 50%;
     transform: translateX(50%);
-    bottom: 22px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    gap: 4px;
+    padding: 5px 8px;
+  }
+
+  .dock-index-btn {
+    min-width: 28px;
+    height: 32px;
+    padding: 0 6px;
+  }
+
+  .folders-cabinet {
+    padding: 74px 16px 28px;
+    gap: 20px;
+  }
+
+  .pedestal-folder-sleeve {
+    transform: none;
+    padding-top: 12px;
   }
 
   .pedestal-front-footer {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    padding: 14px;
+  }
+
+  .detail-modal {
+    padding: 18px 18px 22px;
+    max-height: 88dvh;
+  }
+
+  .detail-footer-nav {
+    gap: 10px;
+  }
+
+  .detail-footer-nav .nav-pill {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-hall {
+    display: none;
+  }
+
+  .drawer-mini-sheet {
+    display: none;
+  }
+
+  .ticket-ch-role {
+    display: none;
+  }
+
+  .detail-metrics-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -3096,7 +3288,7 @@ a {
 
 @media (max-width: 960px) {
   .contact-sanctum {
-    padding: 78px 20px 24px;
+    padding: 72px 16px calc(24px + env(safe-area-inset-bottom));
     justify-content: flex-start;
     overflow-y: auto;
   }
@@ -3160,6 +3352,11 @@ a {
 
   .plaque-btn-primary {
     flex: 1;
+    min-height: 44px;
+  }
+
+  .plaque-btn-copy {
+    min-height: 44px;
   }
 
   .ticket-wax-seal {

@@ -47,6 +47,12 @@ export function RingCarousel3D({
   const lastActiveRef = useRef(activeProjectIndex);
   const hoveredSlotRef = useRef<number | null>(null);
   const smoothPRef = useRef(scrollSweepProgressRef.current);
+  const touchSwipeRef = useRef<{
+    x: number;
+    y: number;
+    startAngle: number;
+    locked: 'none' | 'x' | 'y';
+  }>({ x: 0, y: 0, startAngle: 0, locked: 'none' });
 
   const [hoveredSlot, setHoveredSlot] = useState<number | null>(null);
   const [radius, setRadius] = useState(560);
@@ -73,11 +79,17 @@ export function RingCarousel3D({
     []
   );
 
-  // Generous ring radius (18 slots = 20deg spacing) so laptop mockups never intersect spacer plates
+  // Responsive ring radius (18 slots = 20deg spacing) so laptop mockups stay crisp on mobile, tablet & desktop
   useEffect(() => {
     const updateRadius = () => {
       const vw = window.innerWidth;
-      setRadius(Math.round(Math.min(640, Math.max(440, vw * 0.44))));
+      if (vw < 640) {
+        setRadius(Math.round(Math.max(210, vw * 0.58)));
+      } else if (vw < 1024) {
+        setRadius(Math.round(Math.max(330, vw * 0.46)));
+      } else {
+        setRadius(Math.round(Math.min(640, Math.max(440, vw * 0.44))));
+      }
     };
     updateRadius();
     window.addEventListener('resize', updateRadius);
@@ -283,7 +295,7 @@ export function RingCarousel3D({
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
-    if (!interactive) return;
+    if (!interactive || e.pointerType === 'touch') return;
     if (isDraggingRef.current) {
       const dx = e.clientX - dragStartXRef.current;
       targetAngleRef.current = dragStartAngleRef.current + dx * 0.28;
@@ -309,6 +321,37 @@ export function RingCarousel3D({
     isDraggingRef.current = false;
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (!interactive || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    touchSwipeRef.current = {
+      x: t.clientX,
+      y: t.clientY,
+      startAngle: targetAngleRef.current,
+      locked: 'none',
+    };
+    targetCursorVelRef.current = 0;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!interactive || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    const st = touchSwipeRef.current;
+    const dx = t.clientX - st.x;
+    const dy = t.clientY - st.y;
+    if (st.locked === 'none') {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      st.locked = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    }
+    if (st.locked === 'x') {
+      targetAngleRef.current = st.startAngle + dx * 0.42;
+    }
+  };
+
+  const handleTouchEnd = () => {
+    touchSwipeRef.current.locked = 'none';
+  };
+
   const activeProject = PROJECTS[activeProjectIndex] ?? PROJECTS[0];
 
   return (
@@ -317,6 +360,9 @@ export function RingCarousel3D({
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
       onPointerLeave={() => {
         isDraggingRef.current = false;
         targetCursorVelRef.current = 0;
