@@ -26,7 +26,7 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
   {
     id: 'github',
     index: '01',
-    code: 'CH.IV · 01',
+    code: 'HWY·2026·C01',
     name: 'GitHub',
     role: 'CODE REPOSITORIES & EXPERIMENTS',
     handle: 'github.com/warew-spec',
@@ -39,7 +39,7 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
   {
     id: 'email',
     index: '02',
-    code: 'CH.IV · 02',
+    code: 'HWY·2026·C02',
     name: 'Email',
     role: 'DIRECT INQUIRIES & COLLABORATIONS',
     handle: 'muhammadhawaryaditya@gmail.com',
@@ -52,7 +52,7 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
   {
     id: 'instagram',
     index: '03',
-    code: 'CH.IV · 03',
+    code: 'HWY·2026·C03',
     name: 'Instagram',
     role: 'VISUAL LOGS & CREATIVE DISPATCH',
     handle: '@hawaryaditya',
@@ -555,7 +555,7 @@ export function ContactSanctum({ active, visible, onReturnTop }: ContactSanctumP
 
       <div className="contact-content">
         <header className="contact-header">
-          <div className="contact-eyebrow">HALL 03 · CURATORIAL DISPATCH</div>
+          <div className="contact-eyebrow">HALL IV · CURATORIAL DISPATCH</div>
           <h2 className="contact-title-main">Initiate a Conversation.</h2>
           <p className="contact-subtitle">
             Terhubung langsung untuk kolaborasi web 3D, eksplorasi produk, atau sekadar menyapa.
@@ -640,7 +640,7 @@ export function ContactSanctum({ active, visible, onReturnTop }: ContactSanctumP
             <span>INDONESIA · WIB {wibTime || '00:00:00'}</span>
           </div>
           <button type="button" className="telemetry-return-btn" onClick={onReturnTop}>
-            <span>Return to Hall 00</span>
+            <span>Return to Hall I</span>
             <span aria-hidden="true">↑</span>
           </button>
         </footer>

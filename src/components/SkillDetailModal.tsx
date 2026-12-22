@@ -52,7 +52,7 @@ export function SkillDetailModal({
       <div className="detail-modal skill-detail-modal" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header-bar">
           <span className="modal-index-tag">
-            SKILL {skill.index} · {skill.category.toUpperCase()}
+            HWY·2026·S{skill.index} · {skill.category.toUpperCase()}
           </span>
           <button
             type="button"

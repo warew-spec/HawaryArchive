@@ -151,20 +151,22 @@ export function ScrollExhibition({
 
             if (p >= 0.88) {
               setChapterIdx(3);
-              onPhaseChange(false, 'HALL 03 · DISPATCH', 3);
+              onPhaseChange(false, 'HALL IV · DISPATCH', 3);
             } else if (p >= 0.58) {
               setChapterIdx(2);
               onPhaseChange(
                 true,
-                viewModeRef.current === 'ring' ? 'HALL 02 · 3D RING' : 'HALL 02 · ARCHIVE CABINET',
+                viewModeRef.current === 'ring'
+                  ? 'HALL III · 3D RING'
+                  : 'HALL III · ARCHIVE CABINET',
                 2
               );
             } else if (p >= 0.17) {
               setChapterIdx(1);
-              onPhaseChange(false, 'HALL 01 · SKILLS ORRERY', 1);
+              onPhaseChange(false, 'HALL II · SKILLS ORRERY', 1);
             } else {
               setChapterIdx(0);
-              onPhaseChange(false, 'HALL 00 · PROFILE', 0);
+              onPhaseChange(false, 'HALL I · PROFILE', 0);
             }
           },
         },
@@ -360,7 +362,7 @@ export function ScrollExhibition({
               <div className="vitrine-sheen" />
             </div>
             <div className="vitrine-placard">
-              <span>HALL 00 · CURATED BY MUHAMMAD HAWARY</span>
+              <span>HALL I · CURATED BY MUHAMMAD HAWARY</span>
               <span className="vitrine-placard-year">2026</span>
             </div>
           </div>
@@ -373,7 +375,7 @@ export function ScrollExhibition({
             <h1 className="landing-name">MUHAMMAD HAWARY</h1>
             <p className="landing-role">Creative Developer &amp; 3D Interaction Designer</p>
             <p className="landing-bio">
-              Crafting tactile 3D web experiences &amp; architectural design systems · Indonesia
+              Merancang pengalaman web 3D taktil &amp; sistem desain arsitektural · Indonesia
             </p>
             <div className="landing-cta-row">
               <button type="button" className="cta-primary" onClick={onEnterGallery}>

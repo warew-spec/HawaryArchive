@@ -63,7 +63,7 @@ export function FoldersArchive({ onOpenProject }: FoldersArchiveProps) {
           <div className="pedestal-folder-sleeve">
             <div className="pedestal-sleeve-back">
               <span className="pedestal-brass-badge">
-                FOLDER {activeProj.index} · {activeProj.shortTitle}
+                HWY·2026·P{activeProj.index} · {activeProj.shortTitle}
               </span>
             </div>
 

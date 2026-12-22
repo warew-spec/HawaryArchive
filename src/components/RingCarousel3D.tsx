@@ -462,7 +462,7 @@ export function RingCarousel3D({
             ))}
           </div>
           <div className="ring-thumb-caption">
-            <span>{activeProject.index} · SELECTED</span>
+            <span>HWY·2026·P{activeProject.index}</span>
             <span>VIEW CASE</span>
           </div>
         </button>
@@ -484,7 +484,7 @@ export function RingCarousel3D({
                   {proj.title}
                 </h2>
                 <div className="ring-project-meta-row">
-                  <span>{proj.index}</span>
+                  <span>HWY·2026·P{proj.index}</span>
                   <span>·</span>
                   <span>{proj.client}</span>
                   <span>·</span>

@@ -39,7 +39,7 @@ export function ProjectDetailModal({
       <div className="detail-modal" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header-bar">
           <span className="modal-index-tag">
-            ARCHIVE {project.index} · {project.client.toUpperCase()} · {project.year}
+            HWY·2026·P{project.index} · {project.client.toUpperCase()} · {project.year}
           </span>
           <button
             type="button"

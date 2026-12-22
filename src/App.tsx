@@ -15,7 +15,7 @@ export default function App() {
   const [viewMode, setViewMode] = useState<GalleryViewMode>('ring');
   const [inGallery, setInGallery] = useState(false);
   const [activeChapter, setActiveChapter] = useState<0 | 1 | 2 | 3>(0);
-  const [hallLabel, setHallLabel] = useState('HALL 00 · PROFILE');
+  const [hallLabel, setHallLabel] = useState('HALL I · PROFILE');
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
   const [detailProjectIndex, setDetailProjectIndex] = useState<number | null>(null);
   const [detailSkillIndex, setDetailSkillIndex] = useState<number | null>(null);
@@ -70,7 +70,7 @@ export default function App() {
     setViewMode((prev) => {
       const next = prev === 'ring' ? 'folders' : 'ring';
       if (inGallery) {
-        setHallLabel(next === 'ring' ? 'HALL 02 · 3D RING' : 'HALL 02 · ARCHIVE CABINET');
+        setHallLabel(next === 'ring' ? 'HALL III · 3D RING' : 'HALL III · ARCHIVE CABINET');
       }
       return next;
     });
