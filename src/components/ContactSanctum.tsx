@@ -26,7 +26,7 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
   {
     id: 'github',
     index: '01',
-    code: 'HWY·2026·C01',
+    code: 'HWY·C01',
     name: 'GitHub',
     role: 'CODE REPOSITORIES & EXPERIMENTS',
     handle: 'github.com/warew-spec',
@@ -38,7 +38,7 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
   {
     id: 'email',
     index: '02',
-    code: 'HWY·2026·C02',
+    code: 'HWY·C02',
     name: 'Email',
     role: 'DIRECT INQUIRIES & COLLABORATIONS',
     handle: 'muhammadhawaryaditya@gmail.com',
@@ -50,7 +50,7 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
   {
     id: 'instagram',
     index: '03',
-    code: 'HWY·2026·C03',
+    code: 'HWY·C03',
     name: 'Instagram',
     role: 'VISUAL LOGS & CREATIVE DISPATCH',
     handle: '@hawaryaditya',
@@ -217,7 +217,7 @@ export function ContactSanctum({ active, visible, onReturnTop }: ContactSanctumP
 
               <div className="ticket-top-strip">
                 <span>HAWARY ARCHIVE · EXIT PASS</span>
-                <span>HALL IV · NO. 2026-0412</span>
+                <span>HALL IV · NO. 0412</span>
               </div>
 
               <div className="ticket-heading-block">
@@ -287,7 +287,7 @@ export function ContactSanctum({ active, visible, onReturnTop }: ContactSanctumP
                   <div className="wax-seal-inner">
                     <span className="wax-seal-top">VISITED</span>
                     <span className="wax-seal-mark">HWY</span>
-                    <span className="wax-seal-year">2026</span>
+                    <span className="wax-seal-year">PASS</span>
                   </div>
                 </div>
               )}

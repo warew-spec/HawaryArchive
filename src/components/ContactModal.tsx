@@ -42,7 +42,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
     >
       <div className="contact-modal" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header-bar">
-          <span className="modal-index-tag">CURATORIAL INQUIRIES · 2026</span>
+          <span className="modal-index-tag">CURATORIAL INQUIRIES</span>
           <button
             type="button"
             className="modal-close-btn"

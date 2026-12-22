@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 
-type CurtainPhase = 'intro' | 'parting' | 'done';
+type CurtainPhase = 'closed' | 'parting' | 'done';
 
 export function OpeningCurtain() {
-  const [phase, setPhase] = useState<CurtainPhase>('intro');
-  const [percent, setPercent] = useState(0);
+  const [phase, setPhase] = useState<CurtainPhase>('closed');
 
   useEffect(() => {
     const prefersReduced =
@@ -12,34 +11,18 @@ export function OpeningCurtain() {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReduced) {
-      setPercent(100);
       const tPart = window.setTimeout(() => setPhase('parting'), 400);
-      const tDone = window.setTimeout(() => setPhase('done'), 700);
+      const tDone = window.setTimeout(() => setPhase('done'), 750);
       return () => {
         window.clearTimeout(tPart);
         window.clearTimeout(tDone);
       };
     }
 
-    const start = performance.now();
-    const countDur = 950;
-    let rafId = 0;
-
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / countDur);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setPercent(Math.round(eased * 100));
-      if (t < 1) {
-        rafId = requestAnimationFrame(tick);
-      }
-    };
-    rafId = requestAnimationFrame(tick);
-
-    const tPart = window.setTimeout(() => setPhase('parting'), 1150);
-    const tDone = window.setTimeout(() => setPhase('done'), 1950);
+    const tPart = window.setTimeout(() => setPhase('parting'), 1350);
+    const tDone = window.setTimeout(() => setPhase('done'), 3150);
 
     return () => {
-      cancelAnimationFrame(rafId);
       window.clearTimeout(tPart);
       window.clearTimeout(tDone);
     };
@@ -49,21 +32,34 @@ export function OpeningCurtain() {
 
   return (
     <div
-      className={`opening-curtain ${phase === 'parting' ? 'is-parting' : ''}`}
+      className={`opening-velvet ${phase === 'parting' ? 'is-parting' : ''}`}
       aria-hidden={phase === 'parting'}
       role="status"
       aria-label="Opening Hawary Archive"
     >
-      <div className="opening-panel opening-panel--top" />
-      <div className="opening-panel opening-panel--bottom" />
-      <div className="opening-seam" />
+      {/* Left Plush Crimson Velvet Curtain */}
+      <div className="velvet-drape velvet-drape--left">
+        <div className="velvet-pleats" />
+        <div className="velvet-trim velvet-trim--left" />
+      </div>
 
-      <div className="opening-center">
-        <span className="opening-kicker">HWY · ARCHIVE · 2026</span>
-        <div className="opening-title-mask">
-          <span className="opening-title">HAWARY ARCHIVE</span>
-        </div>
-        <span className="opening-counter">{String(percent).padStart(2, '0')}%</span>
+      {/* Right Plush Crimson Velvet Curtain */}
+      <div className="velvet-drape velvet-drape--right">
+        <div className="velvet-pleats" />
+        <div className="velvet-trim velvet-trim--right" />
+      </div>
+
+      {/* Sweeping Warm Tungsten Gallery Spotlights */}
+      <div className="velvet-spotlights" aria-hidden="true">
+        <div className="velvet-spot velvet-spot--left" />
+        <div className="velvet-spot velvet-spot--right" />
+        <div className="velvet-spot velvet-spot--center" />
+      </div>
+
+      {/* Entrance Museum Placard */}
+      <div className="opening-placard">
+        <span className="opening-kicker">PRIVATE EXHIBITION</span>
+        <span className="opening-title">HAWARY ARCHIVE</span>
       </div>
     </div>
   );

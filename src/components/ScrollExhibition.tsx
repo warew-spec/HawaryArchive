@@ -401,7 +401,7 @@ export function ScrollExhibition({
             </div>
             <div className="vitrine-placard">
               <span>HALL I · CURATED BY MUHAMMAD HAWARY</span>
-              <span className="vitrine-placard-year">2026</span>
+              <span className="vitrine-placard-year">ARCHIVE</span>
             </div>
           </div>
 

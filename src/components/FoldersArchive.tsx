@@ -47,9 +47,7 @@ export function FoldersArchive({ onOpenProject }: FoldersArchiveProps) {
                     <span className="drawer-index">{proj.index}</span>
                     <div className="drawer-text-group">
                       <span className="drawer-title">{proj.title}</span>
-                      <span className="drawer-disc">
-                        {proj.discipline} · {proj.year}
-                      </span>
+                      <span className="drawer-disc">{proj.discipline}</span>
                     </div>
                   </div>
 
@@ -70,7 +68,7 @@ export function FoldersArchive({ onOpenProject }: FoldersArchiveProps) {
           <div className="pedestal-folder-sleeve">
             <div className="pedestal-sleeve-back">
               <span className="pedestal-brass-badge">
-                HWY·2026·P{activeProj.index} · {activeProj.shortTitle}
+                HWY·P{activeProj.index} · {activeProj.shortTitle}
               </span>
             </div>
 
@@ -97,7 +95,7 @@ export function FoldersArchive({ onOpenProject }: FoldersArchiveProps) {
               <div className="pedestal-front-details">
                 <h3 className="pedestal-front-title">{activeProj.title}</h3>
                 <p className="pedestal-front-meta">
-                  {activeProj.client} · {activeProj.role} · {activeProj.year}
+                  {activeProj.client} · {activeProj.role}
                 </p>
                 <p className="pedestal-front-summary">{activeProj.summary}</p>
               </div>

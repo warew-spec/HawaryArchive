@@ -86,7 +86,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'PlanForge',
     shortTitle: 'PLANFORGE',
     discipline: 'AI Product Spec & Kanban Suite',
-    year: '2026',
+    year: 'Curated',
     client: 'PRD & Execution Suite',
     role: 'Fullstack & UI/UX Engineer',
     image: '/assets/real-planforge.jpg',
@@ -101,7 +101,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: 'OUTPUT', value: 'PRD + Board' },
       { label: 'MODE', value: 'AI + Manual' },
-      { label: 'YEAR', value: '2026' },
+      { label: 'STATUS', value: 'Shipped' },
     ],
   },
   {
@@ -110,7 +110,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Zalora CI4',
     shortTitle: 'ZALORA',
     discipline: 'CodeIgniter 4 · MySQL · Fashion E-Commerce',
-    year: '2026',
+    year: 'Curated',
     client: 'Fashion E-Commerce Rebuild',
     role: 'Fullstack PHP Developer',
     image: '/assets/real-zalora.jpg',
@@ -125,7 +125,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: 'STACK', value: 'CI4 + MySQL' },
       { label: 'MODELS', value: '7 Tables' },
-      { label: 'YEAR', value: '2026' },
+      { label: 'STATUS', value: 'Shipped' },
     ],
   },
   {
@@ -134,7 +134,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'beli·digicam',
     shortTitle: 'DIGICAM',
     discipline: 'Next.js 15 · Supabase · UI/UX',
-    year: '2026',
+    year: 'Curated',
     client: 'Catalog & Gallery Web App',
     role: 'Fullstack & UI/UX Designer',
     image: '/assets/real-digicam.jpg',
@@ -149,7 +149,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: 'FRAMEWORK', value: 'Next.js 15' },
       { label: 'BACKEND', value: 'Supabase' },
-      { label: 'YEAR', value: '2026' },
+      { label: 'STATUS', value: 'Shipped' },
     ],
   },
   {
@@ -158,7 +158,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Sangrai Kita ERP',
     shortTitle: 'SANGRAI',
     discipline: 'Odoo Community · E-Commerce & ERP',
-    year: '2026',
+    year: 'Curated',
     client: 'Tugas Besar ERP · Bandung',
     role: 'ERP & Web Configurator',
     image: '/assets/real-sangrai.jpg',
@@ -173,7 +173,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: 'PLATFORM', value: 'Odoo CE' },
       { label: 'MODULES', value: 'Web + ERP' },
-      { label: 'YEAR', value: '2026' },
+      { label: 'STATUS', value: 'Shipped' },
     ],
   },
   {
@@ -182,7 +182,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Zona Ilmu LMS',
     shortTitle: 'ZONA ILMU',
     discipline: 'Next.js 14 · Interactive EdTech LMS',
-    year: '2026',
+    year: 'Curated',
     client: 'FKIP UNJA · Matematika SMP',
     role: 'Frontend & LMS Developer',
     image: '/assets/real-zona-ilmu.jpg',
@@ -197,7 +197,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: 'FRAMEWORK', value: 'Next.js 14' },
       { label: 'OUTPUTS', value: '3 Formats' },
-      { label: 'YEAR', value: '2026' },
+      { label: 'STATUS', value: 'Shipped' },
     ],
   },
   {
@@ -206,7 +206,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Dynamic Island Desktop',
     shortTitle: 'ISLAND',
     discipline: 'Electron · React · Windows Utility',
-    year: '2026',
+    year: 'Curated',
     client: 'Windows Desktop Utility',
     role: 'Creator & Frontend Engineer',
     image: '/assets/real-dynamic-island.jpg',
@@ -221,7 +221,7 @@ export const PROJECTS: ProjectItem[] = [
     metrics: [
       { label: 'RUNTIME', value: 'Electron' },
       { label: 'PLATFORM', value: 'Windows' },
-      { label: 'YEAR', value: '2026' },
+      { label: 'STATUS', value: 'Shipped' },
     ],
   },
 ];

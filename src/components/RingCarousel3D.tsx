@@ -484,7 +484,7 @@ export function RingCarousel3D({
                     <span>
                       {plate.project.index} · {plate.project.shortTitle}
                     </span>
-                    <span>{plate.project.year}</span>
+                    <span>HWY·P{plate.project.index}</span>
                   </div>
                 </div>
               </button>
@@ -520,7 +520,7 @@ export function RingCarousel3D({
             ))}
           </div>
           <div className="ring-thumb-caption">
-            <span>HWY·2026·P{activeProject.index}</span>
+            <span>HWY·P{activeProject.index}</span>
             <span>VIEW CASE</span>
           </div>
         </button>
@@ -542,11 +542,9 @@ export function RingCarousel3D({
                   {proj.title}
                 </h2>
                 <div className="ring-project-meta-row">
-                  <span>HWY·2026·P{proj.index}</span>
+                  <span>HWY·P{proj.index}</span>
                   <span>·</span>
                   <span>{proj.client}</span>
-                  <span>·</span>
-                  <span>{proj.year}</span>
                 </div>
                 <p className="ring-project-sub">
                   {proj.discipline} — Klik laptop untuk membuka preview gambar penuh tanpa frame.
